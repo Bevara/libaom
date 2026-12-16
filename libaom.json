@@ -1,6 +1,6 @@
 {
     "name": "libaom",
-    "version": "1.0.1",
+    "version": "1.0.9",
     "description": "AV1 video decoder",
     "filters": [
         "av1dec"

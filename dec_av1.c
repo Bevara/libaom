@@ -110,6 +110,15 @@ static void av1dec_send_frame(GF_AV1DecCtx *ctx, const aom_image_t *img, u64 cts
 		gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_WIDTH, &PROP_UINT(w));
 		gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_HEIGHT, &PROP_UINT(h));
 		gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_STRIDE, &PROP_UINT(w));
+		/* the colour description of the sequence header, which the container
+		 * need not repeat; libaom's numbers are the property's */
+		if ((img->cp != AOM_CICP_CP_UNSPECIFIED) || (img->tc != AOM_CICP_TC_UNSPECIFIED) || (img->mc != AOM_CICP_MC_UNSPECIFIED))
+		{
+			gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_COLR_PRIMARIES, &PROP_UINT(img->cp));
+			gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_COLR_TRANSFER, &PROP_UINT(img->tc));
+			gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_COLR_MX, &PROP_UINT(img->mc));
+			gf_filter_pid_set_property(ctx->opid, GF_PROP_PID_COLR_RANGE, &PROP_BOOL((img->range == AOM_CR_FULL_RANGE) ? GF_TRUE : GF_FALSE));
+		}
 	}
 
 	dst_pck = gf_filter_pck_new_alloc(ctx->opid, out_size, &output);

@@ -1,6 +1,6 @@
 {
     "name": "libaom",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "description": "AV1 video decoder",
     "filters": [
         "av1dec"
@@ -25,7 +25,11 @@
         "mm_solver_1.0.6",
         "mm_solver_1.0.7",
         "mm_solver_1.0.8",
-        "mm_solver_1.0.9"
+        "mm_solver_1.0.9",
+        "mm_solver_1.0.10",
+        "mm_solver_1.0.11",
+        "mm_solver_1.0.14",
+        "mm_solver_1.0.15"
     ],
     "patents": {
         "status": "under-review",

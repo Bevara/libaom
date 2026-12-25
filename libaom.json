@@ -29,7 +29,8 @@
         "mm_solver_1.0.10",
         "mm_solver_1.0.11",
         "mm_solver_1.0.14",
-        "mm_solver_1.0.15"
+        "mm_solver_1.0.15",
+        "mm_solver_1.0.17"
     ],
     "patents": {
         "status": "under-review",
